@@ -30,6 +30,26 @@ class MLXFastKernelTests: XCTestCase {
         XCTAssertTrue(allClose(out[0], a).all().item())
     }
 
+    func testCustomKernelMixedDTypes() {
+        let kernel = MLXFast.metalKernel(
+            name: "mixed_dtypes_regression",
+            inputNames: ["a"],
+            outputNames: ["out"],
+            source: """
+                uint elem = thread_position_in_grid.x;
+                out[elem] = a[elem] + 1;
+                """)
+        let input = MLXArray.ones([16], dtype: .float16)
+        let half = kernel(
+            [input], grid: (16, 1, 1), threadGroup: (16, 1, 1),
+            outputShapes: [[16]], outputDTypes: [.float16])[0]
+        let single = kernel(
+            [half.asType(.float32)], grid: (16, 1, 1), threadGroup: (16, 1, 1),
+            outputShapes: [[16]], outputDTypes: [.float32])[0]
+        let result = half.asType(.float32) + single
+        XCTAssertEqual(result.asArray(Float.self), Array(repeating: 5, count: 16))
+    }
+
     func testCustomKernelArgs() {
         // based on def test_custom_kernel_args
         MLXRandom.seed(7)

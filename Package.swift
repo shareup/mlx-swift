@@ -74,6 +74,7 @@ import PackageDescription
 #else
     let platformExcludes: [String] = [
         "mlx/mlx/backend/cpu/compiled.cpp",
+        "mlx/mlx/backend/metal/custom_kernel.cpp",
 
         // opt-out of these backends (using metal)
         "mlx/mlx/backend/no_gpu",

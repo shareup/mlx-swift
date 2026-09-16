@@ -641,6 +641,7 @@
 				mlx/backend/cuda/cudnn_utils.cpp,
 				mlx/backend/cuda/cudnn_utils.h,
 				mlx/backend/cuda/custom_kernel.cpp,
+				mlx/backend/metal/custom_kernel.cpp,
 				mlx/backend/cuda/cutlass_utils.cuh,
 				mlx/backend/cuda/delayload.cpp,
 				mlx/backend/cuda/device_info.cpp,
